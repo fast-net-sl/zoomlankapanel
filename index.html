@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOOM LANKA OFFICIAL</title>
+    
+    <link rel="icon" type="image/jpeg" href="1.jpeg">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --dark-bg: #020205;
+            --buy-green: #2ecc71;
+            --best-value: #f1c40f;
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--dark-bg); color: white; overflow-x: hidden; width: 100%; }
+
+        /* Full Screen Background Video */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        nav {
+            background: rgba(0,0,0,0.95); padding: 12px 3%;
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; border-bottom: 2px solid var(--neon-blue);
+            position: relative; z-index: 1001;
+        }
+        .nav-left { display: flex; align-items: center; gap: 12px; }
+        .user-dp { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--neon-blue); object-fit: cover; }
+        
+        .nav-right { display: flex; align-items: center; gap: 8px; }
+        .nav-right a.menu-link { 
+            color: var(--neon-blue); text-decoration: none; font-family: 'Orbitron'; 
+            font-size: 10px; font-weight: bold; border: 1px solid var(--neon-blue); 
+            padding: 4px 8px; border-radius: 5px; transition: 0.3s;
+        }
+        .nav-socials { display: flex; gap: 10px; margin-left: 8px; }
+        .nav-socials a { font-size: 18px; transition: 0.3s; }
+
+        .active-status {
+            position: fixed; top: 95px; right: 15px; z-index: 2000;
+            background: rgba(0, 0, 0, 0.8); padding: 6px 18px; border-radius: 20px;
+            border: 1px solid var(--neon-blue); font-family: 'Orbitron'; font-size: 11px;
+            color: var(--neon-blue); backdrop-filter: blur(5px);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+        .dot { height: 8px; width: 8px; background-color: #00ff00; border-radius: 50%; display: inline-block; margin-right: 6px; animation: blink 1s infinite; }
+
+        .hero { padding: 40px 5% 20px; text-align: center; }
+        .main-title { font-family: 'Black Ops One', cursive; font-size: clamp(1.8rem, 6vw, 4rem); color: #ffffff; text-transform: uppercase; letter-spacing: 2px; display: block; }
+
+        .about-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 242, 255, 0.05) 100%);
+            padding: 30px; border-radius: 20px; border: 2px solid var(--neon-blue);
+            max-width: 900px; margin: 0 auto 40px; backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+        .about-box h2 { font-family: 'Orbitron'; color: var(--neon-blue); margin-bottom: 20px; text-align: center; font-size: 22px; letter-spacing: 2px; }
+        .about-box p { font-size: 15px; line-height: 1.6; color: #e0e0e0; margin-bottom: 20px; text-align: left; border-left: 4px solid var(--neon-blue); padding-left: 15px; }
+
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 25px; }
+        .about-card { padding: 15px; border-radius: 12px; text-align: center; border: 1px solid; }
+
+        #playing-video { max-width: 800px; margin: 0 auto 50px; text-align: center; padding: 0 5%; }
+        .main-video { width: 100%; border-radius: 12px; border: 2px solid var(--neon-blue); background: #000; }
+
+        #paid-panels { padding: 0 5% 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .panel-container { 
+            background: rgba(20, 20, 30, 0.9); border-radius: 15px; padding: 20px; border: 1px solid #333; 
+            flex: 1; min-width: 280px; max-width: 320px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; transition: 0.4s;
+            position: relative;
+        }
+        .panel-container:hover { border-color: var(--neon-blue); transform: translateY(-8px); }
+        .panel-title { font-family: 'Orbitron'; color: #fff; margin-bottom: 12px; font-size: 20px; }
+        .panel-ss { width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px; border: 1px solid #444; }
+
+        .info-btn { width: 100%; background: #111; color: white; border: 1px solid var(--neon-blue); padding: 10px; margin-bottom: 8px; border-radius: 6px; font-family: 'Orbitron'; cursor: pointer; font-size: 12px; }
+        .panel-info-text { display: none; background: rgba(0,0,0,0.85); padding: 12px; border-radius: 8px; margin-bottom: 8px; border-left: 3px solid var(--neon-blue); text-align: left; font-size: 11px; }
+        
+        .price-tag { font-family: 'Orbitron'; font-size: 22px; color: #fff; margin: 10px 0; font-weight: bold; text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        .best-value-badge { 
+            position: absolute; top: -10px; right: -10px; background: var(--best-value); 
+            color: #000; font-family: 'Orbitron'; font-size: 10px; font-weight: bold; 
+            padding: 5px 12px; border-radius: 20px; box-shadow: 0 0 15px rgba(241, 196, 15, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .buy-btn { width: 100%; background: var(--buy-green); color: white; border: none; padding: 14px; text-decoration: none; display: block; text-align: center; font-family: 'Orbitron'; font-weight: bold; border-radius: 8px; font-size: 16px; }
+
+        .payment-section { padding: 40px 5%; text-align: center; max-width: 900px; margin: 0 auto; }
+        .payment-card {
+            background: rgba(20, 20, 30, 0.85); border: 2px solid var(--neon-blue); border-radius: 15px;
+            padding: 20px; margin: 20px 0; display: flex; align-items: center; gap: 20px;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+        .payment-icon { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; border: 1px solid var(--neon-blue); }
+        .payment-info { text-align: left; }
+        .payment-info h3 { font-family: 'Orbitron'; color: var(--neon-blue); font-size: 18px; margin-bottom: 10px; }
+        
+        .anim-text {
+            display: inline-block; font-weight: bold; color: #fff;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        #settings-section { padding: 40px 5%; text-align: center; }
+        #settings-section h2 { font-family: 'Orbitron'; color: var(--neon-blue); margin-bottom: 25px; font-size: 24px; }
+        .settings-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .settings-box { flex: 1; min-width: 280px; max-width: 400px; border: 1px solid var(--neon-blue); border-radius: 12px; padding: 10px; background: #0a0a0f; }
+        .settings-video { width: 100%; border-radius: 8px; }
+
+        #proof-section { padding: 40px 5%; text-align: center; }
+        #proof-section h2 { font-family: 'Orbitron'; color: var(--neon-blue); margin-bottom: 25px; font-size: 24px; }
+        .proof-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-bottom: 20px; }
+        .proof-box { flex: 1; min-width: 240px; max-width: 280px; border: 1px solid #333; border-radius: 10px; overflow: hidden; background: #000; }
+        .proof-img { width: 100%; height: auto; display: block; object-fit: contain; } 
+
+        .global-socials { display: flex; justify-content: center; gap: 30px; margin-bottom: 50px; }
+        .global-socials a { font-size: 40px; transition: 0.3s; }
+        .global-socials a.yt { color: #ff0000; }
+        .global-socials a.wa { color: #25d366; }
+        .global-socials a.tk { color: #ffffff; }
+        
+        footer { padding: 30px; text-align: center; border-top: 1px solid #222; }
+        
+        @keyframes textGlow { from { text-shadow: 0 0 5px #fff; } to { text-shadow: 0 0 20px var(--neon-blue); } }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        @media (max-width: 600px) {
+            .active-status { top: 90px; right: 8px; font-size: 9px; }
+            .user-dp { width: 50px; height: 50px; }
+            .nav-right a.menu-link { font-size: 8px; padding: 4px 6px; }
+            .payment-card { flex-direction: column; text-align: center; }
+            .payment-info { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <video id="bg-video" autoplay muted loop playsinline>
+        <source src="ani.mp4" type="video/mp4">
+    </video>
+
+    <audio id="bg-audio" src="55.ogg" preload="auto"></audio>
+    
+    <div class="active-status">
+        <span class="dot"></span> 
+        <span id="user-count">3,992</span> ACTIVE USERS
+    </div>
+
+    <nav>
+        <div class="nav-left">
+            <img src="1.jpeg" class="user-dp">
+            <span style="font-family:'Black Ops One'; color:var(--neon-blue); font-size: 16px;">ZOOM LANKA</span>
+        </div>
+        <div class="nav-right">
+            <a href="#paid-panels" class="menu-link">PAID PANELS</a>
+            <a href="#playing-video" class="menu-link">VIDEO</a>
+            <a href="#settings-section" class="menu-link">SETTINGS</a>
+            <a href="#proof-section" class="menu-link">PROOF</a>
+            <div class="nav-socials">
+                <a href="https://www.youtube.com/@ZOOMLANKAG" target="_blank" style="color:#ff0000;"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/94771348752" target="_blank" style="color:#25d366;"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.tiktok.com/@zoomlanka?_r=1&_t=ZS-92fsPTu1oPY" target="_blank" style="color:#ffffff;"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <span class="main-title">ZOOM LANKA OFFICIAL</span>
+        
+        <div class="about-box" style="margin-top: 40px;">
+            <h2>🚀 OUR PREMIUM ECOSYSTEM 🚀</h2>
+            <p>
+                ZOOM LANKA යනු වසර ගණනාවක විශ්වාසය දිනූ, ශ්‍රී ලංකාවේ ප්‍රමුඛතම Free Fire Gaming සේවාවයි. අප ලබාදෙන සෑම පැනලයක්ම Antiban තාක්ෂණයෙන් සහ උපරිම ආරක්ෂාවෙන් යුක්ත වන අතර, Android 12 සිට 16 දක්වා ඕනෑම ජංගම දුරකථනයක ඉතාමත් සුමටව ක්‍රියාත්මක වේ.
+            </p>
+
+            <div class="about-grid">
+                <div class="about-card" style="background: rgba(255, 0, 0, 0.1); border-color: #ff0000;">
+                    <i class="fab fa-youtube" style="font-size: 28px; color: #ff0000; margin-bottom: 10px;"></i>
+                    <h3 style="font-family: 'Orbitron'; font-size: 16px;">OFFICIAL YT</h3>
+                    <p style="font-size: 11px; opacity: 0.8;">සියලුම සෙටින්ග්ස් සහ වීඩියෝ මෙහි ඇත.</p>
+                </div>
+
+                <div class="about-card" style="background: rgba(255, 255, 255, 0.1); border-color: #ff0050;">
+                    <i class="fab fa-tiktok" style="font-size: 28px; color: #ff0050; margin-bottom: 10px;"></i>
+                    <h3 style="font-family: 'Orbitron'; font-size: 16px;">18K+ TIKTOK</h3>
+                    <p style="font-size: 11px; opacity: 0.8;">ලංකාවේ ජනප්‍රියතම පැනල් සේවාව.</p>
+                </div>
+
+                <div class="about-card" style="background: rgba(46, 204, 113, 0.1); border-color: var(--buy-green);">
+                    <i class="fas fa-user-check" style="font-size: 28px; color: var(--buy-green); margin-bottom: 10px;"></i>
+                    <h3 style="font-family: 'Orbitron'; font-size: 16px;">TRUSTED</h3>
+                    <p style="font-size: 11px; opacity: 0.8;">දහස් ගණනක් පාරිභෝගික විශ්වාසය.</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 25px; text-align: center; font-style: italic; color: var(--neon-blue); font-size: 13px; border-left: none; padding-left: 0;">
+                "පැනල් ලෝකයේ සැබෑ වෙනස අත්විඳීමට අදම ZOOM LANKA සමඟ සම්බන්ධ වන්න."
+            </p>
+        </div>
+    </section>
+
+    <div id="playing-video">
+        <video class="main-video" controls><source src="zoom.mp4" type="video/mp4"></video>
+    </div>
+
+    <div id="paid-panels">
+        <div class="panel-container">
+            <div><h2 class="panel-title">70% Aimlock</h2><img src="70.jpeg" class="panel-ss"></div>
+            <div class="btn-group">
+                <button class="info-btn" onclick="toggleInfo('info1')">PANEL INFO</button>
+                <div id="info1" class="panel-info-text">• 70% Accuracy | No Lag<br><div style="color:var(--neon-blue); margin-top:5px;">Support: Android 12-16+</div></div>
+                <div class="price-tag">2500 LKR</div>
+                <a href="https://wa.me/94771348752" class="buy-btn">BUY NOW</a>
+            </div>
+        </div>
+
+        <div class="panel-container">
+            <div class="best-value-badge">BEST VALUE</div>
+            <div><h2 class="panel-title">80% Aimlock</h2><img src="80.jpeg" class="panel-ss"></div>
+            <div class="btn-group">
+                <button class="info-btn" onclick="toggleInfo('info2')">PANEL INFO</button>
+                <div id="info2" class="panel-info-text">• 80% Accuracy | Optimized<br><div style="color:var(--neon-blue); margin-top:5px;">Support: Android 12-16+</div></div>
+                <div class="price-tag">3000 LKR</div>
+                <a href="https://wa.me/94771348752" class="buy-btn">BUY NOW</a>
+            </div>
+        </div>
+
+        <div class="panel-container">
+            <div class="best-value-badge">BEST VALUE</div>
+            <div><h2 class="panel-title">90% Aimlock</h2><img src="90.jpeg" class="panel-ss"></div>
+            <div class="btn-group">
+                <button class="info-btn" onclick="toggleInfo('info3')">PANEL INFO</button>
+                <div id="info3" class="panel-info-text">• 90% Aimlock | Offline<br><div style="color:var(--neon-blue); margin-top:5px;">Support: Android 12-16+</div></div>
+                <div class="price-tag">3000 LKR</div>
+                <a href="https://wa.me/94771348752" class="buy-btn">BUY NOW</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-section">
+        <h2 style="font-family: 'Orbitron'; color: var(--neon-blue); margin-bottom: 20px;">PAYMENT METHODS</h2>
+        <div class="payment-card">
+            <img src="bank.png" class="payment-icon">
+            <div class="payment-info">
+                <h3>BANK TRANSFER</h3>
+                <p>BANK NAME:- <span class="anim-text">BOC</span></p>
+                <p>BANK NUMBER:- <span class="anim-text">95470882</span></p>
+                <p>NAME:- <span class="anim-text">MR GS PERERA</span></p>
+                <p>BRANCH:- <span class="anim-text">PELAWATTA</span></p>
+            </div>
+        </div>
+        <div class="payment-card">
+            <img src="ez.png" class="payment-icon">
+            <div class="payment-info">
+                <h3>EZ CASH</h3>
+                <p>EZ CASH NUMBER:- <span class="anim-text" style="font-size: 20px;">0771348752</span></p>
+            </div>
+        </div>
+    </div>
+
+    <section id="settings-section">
+        <h2>PANEL SETTINGS</h2>
+        <div class="settings-grid">
+            <div class="settings-box">
+                <video class="settings-video" controls><source src="22.mp4" type="video/mp4"></video>
+                <p style="margin-top: 10px; font-family: 'Orbitron'; font-size: 12px; color: var(--neon-blue);">SETTING 1</p>
+            </div>
+            <div class="settings-box">
+                <video class="settings-video" controls><source src="24.mp4" type="video/mp4"></video>
+                <p style="margin-top: 10px; font-family: 'Orbitron'; font-size: 12px; color: var(--neon-blue);">SETTING 2</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="proof-section">
+        <h2>CUSTOMER PROOF</h2>
+        <div class="proof-grid">
+            <div class="proof-box"><img src="p1.jpeg" class="proof-img"></div>
+            <div class="proof-box"><img src="p2.jpeg" class="proof-img"></div>
+            <div class="proof-box"><img src="p3.jpeg" class="proof-img"></div>
+            <div class="proof-box"><img src="555.jpeg" class="proof-img"></div>
+        </div>
+        <a href="https://wa.me/94771348752" class="more-proof-btn">+ MORE PROOF</a>
+    </section>
+
+    <div class="global-socials">
+        <a href="https://www.youtube.com/@ZOOMLANKAG" class="yt" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/94771348752" class="wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.tiktok.com/@zoomlanka?_r=1&_t=ZS-92fsPTu1oPY" class="tk" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+
+    <footer><p style="font-family: 'Orbitron'; color: #555;">© 2025 ZOOM LANKA OFFICIAL. ALL RIGHTS RESERVED.</p></footer>
+
+    <script>
+        const audio = document.getElementById('bg-audio');
+        function tryPlayAudio() { audio.play().catch(() => {}); }
+        document.body.addEventListener('click', tryPlayAudio, { once: true });
+
+        function updateUsers() {
+            const userElement = document.getElementById('user-count');
+            let count = Math.floor(Math.random() * (4000 - 3992 + 1)) + 3992;
+            userElement.innerText = count.toLocaleString();
+        }
+        setInterval(updateUsers, 5000);
+
+        function toggleInfo(id) {
+            var infoBox = document.getElementById(id);
+            infoBox.style.display = (infoBox.style.display === "block") ? "none" : "block";
+        }
+    </script>
+</body>
+</html>
